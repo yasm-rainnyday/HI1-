@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Hi!</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      height: 200vh;
+      background-color: darkred;
+      transition: background-color 2s ease;
+    }
+
+    .content {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start; 
+      align-items: flex-start;     
+      padding-top: 15vh;           
+      color: red;
+    }
+
+    .content h1 {
+      margin-top: 10vh;
+      align-self: flex-start;
+      margin-left: 24px;
+      text-align: left;
+    }
+
+    .content p {
+      margin-top: 20vh;
+      align-self: center;
+      text-align: center;
+      font-size: 4rem;
+    }
+
+    .second {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      position: relative;
+      background-color: black;
+    }
+
+    .stars {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url("star.png");
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: center;
+      pointer-events: none;
+    }
+
+    /* Overlay gradient to fade stars at bottom */
+    .fade-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 30vh;
+      background: linear-gradient(to bottom, rgba(0,0,0,0) 0%, black 100%);
+      pointer-events: none;
+    }
+
+.corner-text {
+  position: absolute;   
+  bottom: 20px;        
+  right: 20px;          
+  font-size: 1.5rem;    
+  color: white;         
+}
+
+.fade-text {
+  animation: fadeInOut 4s ease-in-out infinite;
+}
+@keyframes fadeInOut {
+  0% { opacity: 0; }      
+  50% { opacity: 1; }     
+  100% { opacity: 0; }    
+}
+
+
+  </style>
+</head>
+<body>
+  <div class="content">
+    <h1>Greetings</h1>
+    <p>This message is of highly importance.....</p>
+  </div>
+
+ <div class="second">
+ <h1 class="fade-text">Love you :P</h1>
+  <h1 class="corner-text">by your Yasmin</h1>
+  <div class="stars"></div>
+</div>
+
+
+  <script>
+    window.addEventListener("scroll", function() {
+      const scrollY = window.scrollY;
+      const triggerPoint = window.innerHeight / 2;
+
+      // Background fade
+      if (scrollY > triggerPoint) {
+        document.body.style.backgroundColor = "black";
+      } else {
+        document.body.style.backgroundColor = "darkred";
+      }
+
+      // Stars movement
+      const stars = document.querySelector(".stars");
+      if (stars) {
+        stars.style.backgroundPositionY = `${scrollY * -0.5}px`;
+      }
+    });
+  </script>
+</body>
+</html>
